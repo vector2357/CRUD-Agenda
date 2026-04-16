@@ -9,7 +9,7 @@ export class AgendaService {
     }
 
     buscarPorId(id) {
-        return this.listar().find(u => u.id === id) ?? null;
+        return this.listar().find(u => u.id == id) ?? null;
     }
 
     salvar(dados) {
@@ -26,14 +26,14 @@ export class AgendaService {
         const erros = Contato.validar(dados);
         if (erros.length) throw new Error(erros.join(' | '));
         const lista = this.listar().map(u =>
-            u.id === Number(id) ? { ...u, ...dados, id } : u
+            u.id == id ? { ...u, ...dados, id } : u
         );
         localStorage.setItem(KEY, JSON.stringify(lista));
     }
 
     excluir(id) {
         const lista = this.listar().filter(u => {
-            return u.id !== Number(id);
+            return u.id != id;
         });   
         localStorage.setItem(KEY, JSON.stringify(lista));
     }
